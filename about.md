@@ -1,7 +1,7 @@
 ---
 layout: page
 title: About Raymond
-description: A little about Raymond Yang: Shanghai, Boston, Seattle, life outside work, and a career in software.
+description: "A little about Raymond Yang: Shanghai, Boston, Seattle, life outside work, and a career in software."
 permalink: /about/
 ---
 
