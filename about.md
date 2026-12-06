@@ -7,12 +7,13 @@ permalink: /about/
 
 <div class="about-page">
   <section class="about-hero">
-    <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
-    <h1>I build digital targeting systems<br><em>that work at scale.</em></h1>
-    <p class="about-lede">I’m Lei Yang (杨磊), though most people know me as Raymond. I’m a Senior Software Engineer at Qualtrics in Seattle, working on distributed systems, low-latency services, and scalable infrastructure.</p>
+    <div class="about-hero-copy">
+      <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
+      <h1>I build digital targeting systems<br><em>that work at scale.</em></h1>
+      <p class="about-lede">I’m Lei Yang (杨磊), though most people know me as Raymond. I’m a Senior Software Engineer at Qualtrics in Seattle, working on distributed systems, low-latency services, and scalable infrastructure.</p>
+    </div>
+    <figure class="about-portrait"><img src="{{ '/assets/avatar.png' | relative_url }}" alt="Raymond smiling in front of Tokyo Tower at night"><figcaption>Tokyo, Japan</figcaption></figure>
   </section>
-
-  <figure class="about-photo"><img src="{{ '/assets/about_me_page.jpg' | relative_url }}" alt="A view from one of Raymond’s travels"><figcaption>A small pause between chapters.</figcaption></figure>
 
   <div class="about-columns">
     <div class="about-prose">
