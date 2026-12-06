@@ -1,50 +1,23 @@
 ---
-layout: page
-title: Tags
+layout: default
+title: Writing
+description: Notes on software, engineering, and things learned along the way.
 permalink: /blog/tags/
 ---
 
-<div>
-  <div class="bl-tags-tags">
-  {% assign tags_max = 0 %}
-  {% for tag in site.tags %}
-    {% if tag[1].size > tags_max %}
-      {% assign tags_max = tag[1].size %}
-    {% endif %}
-  {% endfor %}
-
-  {% for i in (1..tags_max) reversed %}
-    {% for tag in site.tags %}
-      {% if tag[1].size == i %}
-        <a href="{{ page.url }}#{{ tag[0] }}" class="bl-tag">
-          {{ tag[0] }}<sup> {{ tag[1].size }}</sup>
-        </a>
-      {% endif %}
-    {% endfor %}
-  {% endfor %}
+<section class="archive-page">
+  <div class="archive-hero"><p class="eyebrow">NOTES & WRITING</p><h1>A notebook from<br><em>the work in progress.</em></h1><p>Technical notes, lessons learned, and a few personal reflections gathered over the years.</p></div>
+  <div class="archive-tags" aria-label="Topics">
+    {% for tag in site.tags %}<a href="#{{ tag[0] | slugify }}">{{ tag[0] }} <sup>{{ tag[1].size }}</sup></a>{% endfor %}
   </div>
-  <div class="bl-separator"></div>
-  <div class="bl-tags-posts">
-  {% for i in (1..tags_max) reversed %}
-    {% for tag in site.tags %}
-      {% if tag[1].size == i %}
-        <h3 id="{{ tag | first }}" class="tag_name">
-          {{ tag | first }}
-          <a href="#{{ page.title }}" class="header-link">
-            <i class="fa fa-chevron-up"></i>
-          </a>
-        </h3>
-        {% for posts in tag %}
-          {% for post in posts %}
-            {% if post.url %}
-              <li>
-                <a href="{{ post.url }}">{{ post.title }}</a> <small class="category_list_post_date">{{ post.date | date: "%b %-d, %Y" }}</small>
-              </li>
-            {% endif %}
-          {% endfor %}
-        {% endfor %}
-      {% endif %}
+  <div class="archive-list">
+    {% for post in site.posts %}
+    <article class="archive-item">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+      <div><h2><a href="{{ post.url | relative_url }}">{% if post.header %}{{ post.header }}{% else %}{{ post.title }}{% endif %}</a></h2><p>{{ post.content | strip_html | normalize_whitespace | truncatewords: 30 }}</p>{% if post.tags %}<div class="archive-item-tags">{% for tag in post.tags %}<a href="#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</div>{% endif %}</div>
+      <a class="archive-arrow" href="{{ post.url | relative_url }}" aria-label="Read {{ post.title }}">↗</a>
+    </article>
     {% endfor %}
-  {% endfor %}
   </div>
-</div>
+  <div class="archive-tag-index"><p class="eyebrow">BROWSE BY TOPIC</p>{% for tag in site.tags %}<section id="{{ tag[0] | slugify }}"><h2>{{ tag[0] }}</h2><span>{{ tag[1].size }} {% if tag[1].size == 1 %}note{% else %}notes{% endif %}</span></section>{% endfor %}</div>
+</section>

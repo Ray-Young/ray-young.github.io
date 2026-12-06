@@ -1,62 +1,48 @@
 ---
 layout: post
-title: Build local jekyll environment
+title: "Setting Up a Local Jekyll Environment"
 date: 2016-09-18
 comments: true
-tags: [Github Page, Jekyll]
+tags: [GitHub Pages, Jekyll]
 ---
 
-### Why we need to build jekyll locally
-I used to built my site remotely, while I find it makes too many commits and 
-it's a waste of time and resources to do so. So I decide to build a local 
-Jekyll environment so that I can test it locally~!
+Building the site locally made it faster to preview changes and reduced the number of commits I needed just to check how a page looked. This note records two setup issues I encountered at the time.
 
-### How to build the environment locally
-Github has provided [official document][1] on how to set up the environment. 
-While there are still a few tricky points blocked me. I will list them and 
-wish to help someone meets the same problems.
+GitHub Pages has a [guide to testing a site locally][1]. Install Ruby and the required gems first, then use the commands and dependency versions recommended for your project.
 
-Note: We have to follow the instruction to install the ruby and related gems, including Jekyll. You can refer my github for the corresponding configurations.
+## Specify the repository name
 
-### Specify repository name in config
-When I finish the set up steps and try to make some updates, an error occurs which says
+My local build reported:
 
-```bash
+```text
 No repo name found. Specify using PAGES_REPO_NWO environment variables
 ```
 
-This is caused by a bug of Github Page and it's a [raised issue][2] from jekyll
-issues.
+The workaround I used was to add the repository owner and name to `_config.yml`:
 
-You can solve it by add the repository anme with organization to 
-
-```bash
-_config.yml
-```
-
-For example
-
-```bash
+```yaml
 repository: ray-young/ray-young.github.com
 ```
 
-### Provide necessary Github APIs for Jekyll
-To set the local jekyll environment successfully, you need to config Jekyll
-following [Configuring Jekyll][3], it's important to add 
+This issue was discussed in a [Jekyll issue][2].
 
-```bash
+## Provide GitHub metadata
+
+At the time, adding the following to the configuration supplied GitHub metadata needed by my local build:
+
+```yaml
 github: [metadata]
 ```
-in the config file so provide necessary Github APIs for Jekyll.
 
-That's all done, noew use
+Then I started the local server with:
 
 ```bash
 bundle exec jekyll serve
-``` 
-to start the local host of jekyll. The default address should be http://localhost:4000/ 
+```
 
-Enjoy your trip in Github Page~
+By default, Jekyll serves the site at `http://localhost:4000/`. These notes reflect the setup I used in 2016; check the current GitHub Pages and Jekyll guides for up-to-date requirements.
+
+References: [GitHub Pages local setup][1] · [Jekyll issue][2] · [GitHub metadata configuration][3]
 
 [1]: https://help.github.com/articles/setting-up-your-github-pages-site-locally-with-jekyll/
 [2]: https://github.com/jekyll/jekyll/issues/4705

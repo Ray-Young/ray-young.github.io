@@ -1,31 +1,27 @@
 ---
 layout: post
-title: JAX-RS Exception Mapper
+title: "Mapping JAX-RS Exceptions to HTTP Responses"
 date: 2017-08-09
 comments: true
 tags: [Java, JAX-RS]
 ---
 
-### Introduction:
-ExceptionMapper is an implementation of JAX-RS exception. It allows you to use customized exception.
+JAX-RS provides `ExceptionMapper<E>` to convert an exception into an HTTP response. Annotate the mapper with `@Provider` so the JAX-RS runtime can discover it.
 
-### Provider
-**@Provider** is a JAX-RS annotation that tells JAX-RS that you want use some customized implementation instead of default.
+## Map a client error
 
-### Usage
-The basic usage is override the **toResponse** Method.
-
->> In specific, if you want to map the ClientErrorException, pick the type as ClientErrorException in the implements.
+This example handles `ClientErrorException` and returns its existing response:
 
 ```java
-public class ClientExceptionMapper implements ExceptionMapper<ClientErrorException> {
+@Provider
+public class ClientExceptionMapper
+        implements ExceptionMapper<ClientErrorException> {
+
     @Override
-    public Response toResponse(final ClientErrorException exception) {
-	// Customize the exception
+    public Response toResponse(ClientErrorException exception) {
+        return exception.getResponse();
     }
 }
 ```
 
->> In this case, all the ClientErrorException will be mapped to the new class.
-
-
+The exception type in `ExceptionMapper<E>` determines which exceptions the mapper handles. If you need a different response body or headers, build a new `Response` in `toResponse()` while preserving the status and information appropriate for the error.

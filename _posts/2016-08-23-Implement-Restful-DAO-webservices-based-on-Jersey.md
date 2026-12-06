@@ -1,11 +1,13 @@
 ---
-layout:    post
-title:     "Implement Restful DAO Webservices based on Jersey"
-date:      2016-08-23
-comment:   true
+layout: post
+title: "Building RESTful DAO Web Services with Jersey"
+date: 2016-08-23
+comments: true
 tags: [Java, Jersey, WebService]
 ---
 
-I will translate the main content later. You can refer my original blog [Blog][1] by now.
+This post was originally published on my [previous blog][1]. I had planned to migrate the full article here, but only this reference note made it across.
+
+[Read the original article][1].
 
 [1]: http://www.cnblogs.com/Raymond-Yang/p/5396340.html

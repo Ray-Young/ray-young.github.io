@@ -1,53 +1,50 @@
 ---
 layout: page
-title: About Me
-comments: true
+title: About
+description: Raymond Yang is a Senior Software Engineer at Qualtrics, building large-scale digital targeting systems.
 permalink: /about/
-tags: about
 ---
 
-<br>
-<i>
-Feel free to contact me through LinkedIn [@raymond-yang-293231115](https://www.linkedin.com/in/raymond-yang-293231115/)
-</i>
-<br>
-<br>
+<div class="about-page">
+  <section class="about-hero">
+    <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
+    <h1>I build digital targeting systems<br><em>that work at scale.</em></h1>
+    <p class="about-lede">I’m Lei Yang (杨磊), though most people know me as Raymond. I’m a Senior Software Engineer at Qualtrics in Seattle, working on distributed systems, low-latency services, and scalable infrastructure.</p>
+  </section>
 
+  <figure class="about-photo"><img src="{{ '/assets/about_me_page.jpg' | relative_url }}" alt="A view from one of Raymond’s travels"><figcaption>A small pause between chapters.</figcaption></figure>
 
-Hi, I am Lei Yang (杨磊), Raymond is my English name!
+  <div class="about-columns">
+    <div class="about-prose">
+      <section>
+        <p class="eyebrow">NOW · QUALTRICS</p>
+        <h2>Digital targeting for millions of daily evaluations.</h2>
+        <p>I joined Qualtrics in March 2020 and became a Senior Software Engineer in November 2022. I lead the development and evolution of the digital targeting system, which evaluates user profiles to deliver relevant targeting results to thousands of customers.</p>
+        <p>My work focuses on increasing the system’s scale and performance. I’ve led initiatives that improved evaluation throughput by 10× and reduced latency by 3×, while supporting millions of evaluation requests each day.</p>
+      </section>
 
-Nice to meet you here! This is my blog to note my life and some technical posts. I love ski, movies (big fan of Christopher Nolan), reading (a nerd of history), video games (DOTA2).
+      <section>
+        <p class="eyebrow">BEFORE · AMAZON ADS</p>
+        <h2>Real-time targeting across global services.</h2>
+        <p>From March 2018 to March 2020, I worked on Amazon Ads Targeting as a Software Engineer and Software Engineer II. I helped design and implement ad behavior profile evaluation and restriction pipelines, as well as low-latency data ingestion systems that selected relevant ads for customers.</p>
+        <p>That work included mechanisms for storing more than 40 million ad behavior profiles and supplying profile data within 20 milliseconds. I also led the design and implementation of an impression evaluation pipeline for frequency capping across streaming and other ad experiences.</p>
+        <p>Earlier, as a 2017 Amazon Kindle intern, I built a Java process-visualization platform and a secure notification system.</p>
+      </section>
 
-Here is a short story about me!
+      <section>
+        <p class="eyebrow">HOW IT STARTED</p>
+        <h2>Shanghai, Boston, Seattle.</h2>
+        <p>I grew up in Shanghai and studied Computer Software Engineering at Tongji University (2011–2015). I interned with SAP SuccessFactors in 2014, where I built a Ruby automation-testing framework, then joined QAD as a Software Engineer on the R&amp;D Foundation team from 2015 to 2016. There, I worked on development tools, version control, and build systems using Perl and Java.</p>
+        <p>From 2016 to 2018, I earned an M.S. in Computer Science at Boston University. Boston was also where I learned to ski. After graduate school, I moved to Seattle and continued building large-scale software systems.</p>
+      </section>
 
-Shanghai -> Boston -> Seattle.
-
-Shanghai is the place I was born and grown up. I finished my college degree in Tongji University on Software Engineering major, and started my career as a software engineer in [QAD][13].
-
-QAD is a multinational corporation focusing on ERP software development. This is the place where I learned day to day software development work, team collaboration, and transformed my mindset from a school to profession.
-
-Later, I decided to pursue my master degree, this starts a new charpter of my life.
-
-Boston is the place I landed in United States. I pursued my master degree in Computer Science in Boston University. It's a beautiful city in summer, and really cooooold in winter. I learned ski there, which became my favorite sports later!
-
-After graduation, I moved to Seattle and started my job as a software development engineer in Amazon Ads Targeting. It was challenging and fulfilling two years. From struggling finishing my first task to leading and launching a big projects; from shy to speak out in standup to host cross team design reviews. There were tons of memories and growings!
-
-In 2020, I decided to start a new career in [Qualtrics][3]. Qualtrics is an experience management platform and I was offered the chance to build the high scale targeting system (continue my technical journey in Ads Targeting System), There was a big debate in my mind at that time, and eventually I made up my mind to take the adventure and experience something different!
-
-After three years' thriving, now, I am currently serving as a senior software engineer and tech lead in digitial experience platform in Qualtrics!
-
-
-
-[1]: /assets/about_me_page.jpg
-[2]: http://www.cnblogs.com/Raymond-Yang/
-[3]: https://www.qualtrics.com/
-[4]: https://www.bu.edu/cs/
-[5]: http://sse.tongji.edu.cn/En/Default
-[6]: https://github.com/ray-young
-[7]: http://www.qad.com/about
-[8]: https://www.sap.com/about.html
-[9]: none
-[10]: https://aws.amazon.com/pinpoint/
-[11]: https://en.wikipedia.org/wiki/Amazon_(company)
-[12]: https://www.linkedin.com/in/raymond-yang-293231115/
-[13]: https://en.wikipedia.org/wiki/QAD_Inc
+      <p>This site is where I keep technical notes, lessons from projects, and a few personal reflections.</p>
+    </div>
+    <aside class="about-aside">
+      <div class="aside-card"><p class="eyebrow">SELECTED IMPACT</p><p class="impact-stat">10×<span>evaluation throughput</span></p><p class="impact-stat">3×<span>latency reduction</span></p><p class="impact-stat">Millions<span>of daily evaluations</span></p></div>
+      <div class="aside-card"><p class="eyebrow">EDUCATION</p><p><strong>Boston University</strong><br>M.S. Computer Science<br>2016–2018</p><p><strong>Tongji University</strong><br>B.Eng. Computer Software Engineering<br>2011–2015</p></div>
+      <div class="aside-card"><p class="eyebrow">OFF THE CLOCK</p><p>Skiing, films (especially Christopher Nolan), history books, and the occasional Dota 2 match.</p></div>
+      <div class="aside-card"><p class="eyebrow">FIND ME</p><a href="https://www.linkedin.com/in/raymond-yang-293231115/">LinkedIn <span aria-hidden="true">↗</span></a><a href="https://github.com/Ray-Young">GitHub <span aria-hidden="true">↗</span></a></div>
+    </aside>
+  </div>
+</div>

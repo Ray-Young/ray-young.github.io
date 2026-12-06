@@ -1,84 +1,48 @@
 ---
 layout: post
+title: "Android: Supporting Screen Rotation"
 date: 2017-03-02
-title: Andoird Screen Rotation
 comments: true
 tags: [Android]
 ---
 
-### Introduction
-Basically (If we do not add any code), if we rotate the screen, the
-previous activity will be automatically destroyed and the system will
-adjust the screen automatically.
+Android apps can provide different resources for different device configurations. This note shows how I added a landscape layout to a small app and explores what happens to an Activity during a rotation.
 
-Of course, we want do more. Then we have this blog.
+## Add a landscape layout
 
-It will introduce you how to build another layout for landscape (or
-portrait), how to tell the code not to destroy the previous activity,
-and how to specify what to do after rotation.
+In Android Studio's Project view, create an Android resource directory with the `layout` resource type and the `landscape` orientation qualifier. Android Studio places it in `res/layout-land/`.
 
-Here we discuss onConfigChange
+Copy the portrait layout into that directory and adjust it for landscape. Android selects the resource that matches the current configuration.
 
-### Add landscape view
-First, switch the view scope to project, just like the following photo
+![Select the project view][1]
 
-![view_scope][1]
+![Create a landscape layout resource][2]
 
-Then right click res->Andoird Resource Directory, and config following
-this
+## Handle configuration changes
 
-![landscape_config][2]
+By default, Android recreates an Activity when a configuration change such as rotation requires it. The newly created Activity loads the resources for the new configuration. Save state that must survive recreation rather than relying only on fields in the Activity.
 
-Change Resource type to layout, select orientation and choose screen
-orientation to landscape.
+It is possible to declare selected changes in the manifest and handle them with `onConfigurationChanged()`. Doing so transfers responsibility for updating the UI and resources to the app; it is not generally necessary just to use a separate `layout-land` resource.
 
-Now we have a new folder layout-land and just copy the layout in
-portrait to this folder, make adjustment for the layout you like.
-
-Next step is change the code and let it know you would like to use
-another layout when change orientation.
-
-### Specify what to do after rotation
-Add the following code to the activity you want to make rotation
-
-```Java
-    @Override
-    public void onConfigurationChanged(Configuration newConfig) {
-        super.onConfigurationChanged(newConfig);
-        setContentView(R.layout.activity_main);
-
-        // TODO
-
-    }
+```java
+@Override
+public void onConfigurationChanged(Configuration newConfig) {
+    super.onConfigurationChanged(newConfig);
+    // Update UI that depends on the changed configuration.
+}
 ```
 
-It tells system that you want to use the corresponding layout after
-config change (which is orientation change in the case)
-
-Add what you want to do in the TODO part, Now when you rotate the
-screen, system won't call onCreate, but call onConfigurationChanged
-
-### Update Manifest
-Add the following code to activity tag
+The original example used this manifest attribute:
 
 ```xml
 android:configChanges="orientation|screenSize"
 ```
 
-It works with onConfigurationChanged, which tells system do not destroy
-the original activity after the configuration change.
+Use this only when the app is prepared to handle the configuration change itself. For current guidance, see Android's documentation on [handling runtime changes][3].
 
-### Save instance
-There are many ways to save data, class member or savedInstance are
-common ways, I used class member here. But for professional, I recommend
-you use savedInstanceState, which is the build in API for Android.
+The sample project is available on [GitHub][4].
 
-### Summary
-This is one way to rotate the screen and update the corresponding code
-and layout in Android. Again there are many ways to realize the aim, so
-take your own choice. I upload my sample project on
-[github][3], just for your reference.
-
-[1]: /assets/android_screen_rotation/1.png
-[2]: /assets/android_screen_rotation/2.png
-[3]: https://github.com/Ray-Young/Android/tree/master/HangmanGame
+[1]: {{ '/assets/android_screen_rotation/1.png' | relative_url }}
+[2]: {{ '/assets/android_screen_rotation/2.png' | relative_url }}
+[3]: https://developer.android.com/guide/topics/resources/runtime-changes
+[4]: https://github.com/Ray-Young/Android/tree/master/HangmanGame

@@ -1,50 +1,43 @@
 ---
 layout: post
+title: "K-Means Clustering and K-Means++ Initialization"
 date: 2017-10-11
-title: K Means Algorithm
 comments: true
-tags: [Data Mining, Deep Learning, Machine Learning]
+tags: [Data Mining, Machine Learning]
 ---
 
-### Introduction
-K-Means++ is a common algorithm in clustering. It's an essential
-algorithm in data mining and Machine Learning. K-Means++ is origin from
-K-Means algorithm. This post discuss the nature of K-Means and
-K-Means++, and the reason why K-Means++ is better.
+K-means is an iterative clustering algorithm. Given a dataset and a chosen number of clusters, `k`, it groups points around `k` centroids. The starting centroids can strongly affect the result, which is why K-means++ uses a more deliberate initialization strategy.
 
-### K-Means Algorithm
-K-Means or K-Means++ are algorithm for clustering. Given a number of candidates, and given a specific number of groups,
-K-Means will calculate the similarity of each points and clustering them
-into specific number of groups.
+## The K-means loop
 
-* Random initialization
-* Clustering
-* Repeat the previous steps for many times and take the best result
+The algorithm alternates between two steps:
 
-### Sample execution
-![image1][1]
+1. Assign each point to its nearest centroid.
+2. Recompute each centroid as the mean of the points assigned to it.
 
-### The choice of initialization point differs
-With different initialization point, K-Means algorithm can have very
-different execution result.
+Repeat until the assignments stop changing or another stopping condition is met. Because the algorithm begins with initial centroids, different initializations can lead to different results.
 
-![image2][2]
+![Example K-means clustering][1]
 
-### K-Means++ Algorithm
-* Initialization phase
-  * Choose the first center at random
-  * Choose next center with probability proportional on D^2(x)
+![Clustering results with different initial centers][2]
 
-* Iterate phase
-  * iterate as in k-means algorithm until convergence
+## K-means++ initialization
 
-![image3][3]
+K-means++ selects initial centers to spread them across the data:
 
-### Code source
-You can also refer [my github code source][4] for K-Means++ real data
-example.
+1. Choose the first center at random from the data points.
+2. For each point, let `D(x)` be its distance to the nearest center already chosen.
+3. Choose the next center with probability proportional to `D(x)^2`.
+4. Repeat until `k` centers have been selected.
+5. Run the usual K-means assignment and update steps.
 
-[1]: /assets/kmeans/image1.png
-[2]: /assets/kmeans/image2.png
-[3]: /assets/kmeans/image3.png
+This initialization often produces better starting centers than choosing all centers uniformly at random, though it does not guarantee the global optimum.
+
+![K-means++ initialization example][3]
+
+The [sample implementation][4] applies K-means++ to a dataset.
+
+[1]: {{ '/assets/kmeans/image1.png' | relative_url }}
+[2]: {{ '/assets/kmeans/image2.png' | relative_url }}
+[3]: {{ '/assets/kmeans/image3.png' | relative_url }}
 [4]: https://github.com/CS506-Boston-University/homework-2-1-Ray-Young

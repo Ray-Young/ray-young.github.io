@@ -1,98 +1,63 @@
 ---
 layout: post
-title: Android Layout Design and MultiThread
+title: "Android Study Notes: Styles, Layouts, and Background Work"
 date: 2017-02-06
 comments: true
 tags: [Android]
 ---
 
-### Introduction
-Recently I am studying Android again, so many amazing changes since 2
-years ago, it's worth stepping forward.
+I returned to Android development after a couple of years away and found plenty to catch up on. These notes cover three topics I was exploring: reusable styles, layout attributes, and moving work off the UI thread.
 
-This post will introduce how to define your own style, how to design
-layout and how to use multiThread to update Activity components.
+> This is a 2017 example using Android's classic View-based APIs. Treat the code as a learning reference; production apps need lifecycle-aware work and cancellation.
 
-### Define your own style
+## Define a reusable text style
 
-We can define our own style and use them to decorate our layout. To do
-this, first go to the styles.xml, it locates at
-
-```path
-/res/values/styles.xml
-```
-
-Then we can start define our own style
+Styles live in `res/values/styles.xml`. A style can inherit from a parent and provide reusable text appearance attributes:
 
 ```xml
 <style name="TextStyle" parent="@android:style/TextAppearance">
-        <item name="android:layout_width">wrap_content</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_centerHorizontal">true</item>
-        <item name="android:layout_centerVertical">true</item>
+    <item name="android:textSize">16sp</item>
 </style>
 ```
 
-Remember we have to inherit the parent
-```xml
-parent="@android:style/TextAppearance"
-```
-in the base class. The inheritance can be multi levels, you can start
-the magic now!
+You can build on a parent style and override the attributes that should differ.
 
-### Design Layout
+## Align views in a layout
 
-There are so many tags in android when starting layout design. Here I
-will list some useful tags when design your own layout.
+Layout containers provide attributes for positioning and aligning their child views. For example, `android:layout_alignBaseline` can align one view's text baseline with another view in a `RelativeLayout`:
 
 ```xml
-align clusters
+android:layout_alignBaseline="@id/label"
 ```
-enables you to use the relative layout greatly, you can explore it by
-yourself. For example,
 
-```xml
-android:layout_alignBaselin
-```
-Make the target in the same line with the source
+The exact attributes available depend on the parent layout. Check that layout's documentation when choosing them.
 
-### Multi Thread
-When we want to refresh or update some components in the activity
-periodically (at a corresponding fast and automatic way, we need to use
-a thread to do this). Because activity is used as a thread, it cannot
-handle to much work, use another thread to handle extra big works seems the
-best way ( also applied when download or update picture)
+## Keep long-running work off the UI thread
 
-```Java
-btnStart.setOnClickListener(new View.OnClickListener() {
-    @Override
-    public void onClick(View v) {
-        Thread t = new Thread() {
-            @Override
-            public void run() {
-                try {
-                    while (!isInterrupted()) {
-                        Thread.sleep(3000);
-                        runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                simulate(i);
-                                i++;
-                            }
-                        });
-                    }
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
+Activity callbacks and view updates run on the UI thread. Work that takes a noticeable amount of time should run elsewhere, and UI changes should be posted back to the UI thread. This older example shows the basic pattern:
+
+```java
+btnStart.setOnClickListener(v -> {
+    Thread worker = new Thread(() -> {
+        try {
+            while (!Thread.currentThread().isInterrupted()) {
+                Thread.sleep(3000);
+                runOnUiThread(() -> {
+                    simulate(i);
+                    i++;
+                });
             }
-        };
-        t.start();
-    }
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    });
+    worker.start();
 });
 ```
 
-Add the previous code in the onCreate which start a new Thread to do the extera hard work. Define what you want the system do in the run function.
+The example demonstrates posting a UI update with `runOnUiThread`. A real implementation also needs to stop or cancel the worker when it is no longer needed. See the current Android guidance on [processes and threads][2].
 
-For complete code, you can refer [my github][1].
+The original sample project is on [GitHub][1].
 
 [1]: https://github.com/Ray-Young/Android_Study/tree/master/Lesson2
+[2]: https://developer.android.com/guide/components/processes-and-threads

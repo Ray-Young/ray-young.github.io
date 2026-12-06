@@ -1,72 +1,42 @@
 ---
 layout: post
-title: JavaScript Asynchronous call
-comments: true
-tags: [JavaScripts, AngularJS]
+title: "JavaScript Promises and Asynchronous HTTP Calls"
 date: 2017-07-23
+comments: true
+tags: [JavaScript, AngularJS]
 ---
 
-### Introduction:
+While building a front-end interface, I needed to call a REST endpoint and use its response. The key lesson was that starting an asynchronous request does not pause the rest of the program until the response arrives.
 
-Recently I was implementing a front-end UI, which I need to use a
-RESTful call to get endpoint data. However I can't get the data through
-JavaScript. After ask google and stackoverflow, I found JS is really a
-bit different from other programming language. Let's discover the root
-reason.
+> The examples below use AngularJS 1.x and `$resource`, which are legacy APIs. They are kept as a record of the project rather than a recommendation for a new application.
 
-### Single thread event loop
-In the browser end, JS runs in a single thread event loop. Which means
-it only has one thread to handle the process. Understand that gives us
-the reason why we need promise.
+## The event loop and asynchronous work
 
-### Promise
-Promise is a way we can make asynchronous call in browser end. Because
-we only has one thread now, and we can't make the system wait until we
-get the response. $Promise leaves a place for the response, and says
-'When the response back, this place is for it. Let the program do what
-is supposed to do first'.
+JavaScript code in a browser's main thread runs on an event loop. Network operations can proceed asynchronously, allowing the page to do other work while the request is in flight. A promise represents a result that may become available later; it does not itself create a new thread.
 
-### AngularJS Http $promise
+## Make an AngularJS `$resource` request
 
-```js
-method(parameter)
-    .post(payload)
-    .$promise
+The `ngResource` module can define a resource with a URL and actions. A resource method returns an object whose `$promise` can be handled with `.then()`:
+
+```javascript
+var User = $resource("/api/users/:id", { id: "@id" });
+
+User.get({ id: 42 }).$promise.then(function (user) {
+    // Use the response after the request succeeds.
+});
 ```
 
-Inside the method, there should be some logic of http request. For
-example
+Handle failures as well as success when the application needs to respond to network or server errors:
 
-```js
-function method(headers) {
-    return $resource(url, {} {
-        post: {
-           method: "POST",
-           header: headers || {}
-    });
-}
+```javascript
+User.get({ id: 42 }).$promise.then(
+    function (user) {
+        // Handle the response.
+    },
+    function (error) {
+        // Handle the failed request.
+    }
+);
 ```
 
-$resource is another AngularJS usage, usually used in REST call.
-
-### Make promise call
-JavaScript has special strategy to handle the promise call. Usually we
-have to define a method and use 'then' to handle the response. For
-example
-
-```js
-function method(parameter) {
-    HttpCall(data)
-        .then(function(response) {
-            // handle response
-        });
-};
-```
-
-If we directly use the response, it's more likely the reponse is still
-on the way, and we are likely get and empty. (Remember the single thread
-principle)
-
-### In the end
-Anyway JS and AngularJS is a bit mysterious before understanding the
-mechanism inside. Once get, it's beautiful!
+Trying to read the response immediately after starting the request can access a value that has not arrived yet. Put response-dependent work in the promise callback instead.

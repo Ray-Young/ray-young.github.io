@@ -1,58 +1,57 @@
 ---
 layout: post
+title: "Linear Regression: From Least Squares to Multiple Features"
 date: 2019-06-14
-title: Linear Regression
 comments: true
+tags: [Machine Learning, Mathematics]
 ---
 
-### Introduction
-Linear analytics is a human instinct way predict result based on limited training data. Linear Regression is the process to come out a linear model. This post will dive deeper into the mathematics conclude procedure of Linear regression.
+Linear regression models a numeric outcome as a linear function of one or more input features. This note works through the least-squares idea for a single feature, then extends the notation to multiple features.
 
-### Simple Linear Regression
-Starting from the simple linear regression. The training data is 2-dimension. x is the input data and y is the expected result. It allows us to draw a linear function in a 2-dimension coordinate system.
+## Simple linear regression
 
-![linear_regression_introduction][1]
+Given observations `(xᵢ, yᵢ)`, a simple linear model predicts `y` with a line:
 
-To find the best model, we're looking for a model with least square.
+```text
+ŷ = kx + b
+```
 
-![least_square][2]
+Here, `k` is the slope and `b` is the intercept. To fit the model, choose values that minimize the sum of squared residuals between each observed value and its prediction.
 
-By expanding the least square equation, we will get a quadratic equation contians variable **k** and **b** as below. 
+![Linear regression data and model][1]
 
-![quadratic_equation][3]
+![Least-squares objective][2]
 
-Now, to solve this equation, I'm going to calculate the partial derivative to **k** and **b**. Because we know that a quadratic equation must have its maximum or minimum value. In this equation, it has minimum value. By solving the partial derivative equations, we can know the corresponding value for **k** and **b** when the quadratic equation getting its minimum value.
+Substituting `ŷ = kx + b` into the objective gives a quadratic expression in `k` and `b`:
 
-![partial_equation][4]
+![Expanded quadratic objective][3]
 
-Expand the equation and we get
+Differentiate with respect to `k` and `b`, set both derivatives to zero, and solve the resulting equations. The solution gives the least-squares slope and intercept for the data.
 
-![expand_equation][5]
+![Partial derivatives][4]
 
-Solve this equation set and we finally get
+![Expanded equations][5]
 
-![result][6]
+![Solution for the coefficients][6]
 
-Now we can calculate the best model for simple linear regression.
+## Multiple features
 
-### Multi dimension Linear Regression
-For multi-dimension input, the mathematics idea is same, which is using ordinary least square method. This time, instead of having 2 equations in the set, we calculate the partial derivative for each cofficient.
+With several input features, the model has one coefficient per feature plus an intercept. The same least-squares objective applies; the normal equations can be written in matrix form.
 
-![multi_dimension][7]
+![Multiple-feature linear regression][7]
 
-We will get n + 1 equations in the set and we can use the same steps to calculate the cofficient for the best model.
+![Multiple-feature model illustration][8]
 
-![multi_dimension_graph][9]
+![Multiple-feature regression result][9]
 
-![multi_dimension_reuslt][8]
+These diagrams show the derivation I studied. They focus on the least-squares formulation; assumptions, regularization, and numerical methods are topics for a fuller treatment.
 
-
-[1]: assets/Linear_Regression/Linear_Regression_introduction.png
-[2]: assets/Linear_Regression/least_square.png
-[3]: assets/Linear_Regression/quadratic_equation.png
-[4]: assets/Linear_Regression/partial_equation.png
-[5]: assets/Linear_Regression/expand_equation.png
-[6]: assets/Linear_Regression/result.png
-[7]: assets/Linear_Regression/multi_dimension.png
-[8]: assets/Linear_Regression/multi_dimension_graph.png
-[9]: assets/Linear_Regression/multi_dimension_result.png
+[1]: {{ '/assets/Linear_Regression/Linear_Regression_introduction.png' | relative_url }}
+[2]: {{ '/assets/Linear_Regression/least_square.png' | relative_url }}
+[3]: {{ '/assets/Linear_Regression/quadratic_equation.png' | relative_url }}
+[4]: {{ '/assets/Linear_Regression/partial_equation.png' | relative_url }}
+[5]: {{ '/assets/Linear_Regression/expand_equation.png' | relative_url }}
+[6]: {{ '/assets/Linear_Regression/result.png' | relative_url }}
+[7]: {{ '/assets/Linear_Regression/multi_dimension.png' | relative_url }}
+[8]: {{ '/assets/Linear_Regression/multi_dimension_graph.png' | relative_url }}
+[9]: {{ '/assets/Linear_Regression/multi_dimension_result.png' | relative_url }}

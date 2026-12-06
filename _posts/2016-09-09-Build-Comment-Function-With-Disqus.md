@@ -1,43 +1,36 @@
 ---
-layout:   post
-title:    "Build comment function with Disqus"
-date:     2016-09-09
+layout: post
+title: "Adding Disqus Comments to a Jekyll Blog"
+date: 2016-09-09
 comments: true
-tags: [Github Page, Disqus]
+tags: [GitHub Pages, Disqus]
 ---
 
-### Introduction
-Every blog need a comment function. So as this blog. I tried to build the comment function with DISQUS today, but I don't find a clear page describe how to build it up step by step. So I decide to write down my procedures.
+When I set up this blog, I wanted readers to be able to leave comments without requiring me to build and maintain a separate comment backend. I used Disqus, which hosted the comment system and its management tools.
 
-### Register
-First of all, you have to sign up an account in Disqus. Basically Disqus is a service that help you manage and build the comment function on your website. With Disqus, you don't need to build a complex backend to manage the comment function. Everything is managed by Disqus.
+## 1. Create a Disqus account
 
-You can fill out anything in the sign up process. It won't interfere your own website. The only concern is the name you pick will be displayed in the website comment area.
+Register your site with Disqus. The site name you choose may appear in the embedded comment area.
 
-### Follow the official document
-Now you can follow the official [document][1] to add annotiation at page defination area.
+## 2. Follow the Jekyll installation guide
 
-### Trick Part
-The work is still on half by here. Now you need to add [Universal Embed Code][2] to include folder, and name it as
+Use Disqus's [Jekyll installation instructions][1] to configure the site identifier and page metadata.
 
-```bash
-dispus.html
+## 3. Add the embed code
+
+Copy the Disqus universal embed code into an include file in the Jekyll site's `_includes` directory. In my original setup, the file was named `disqus.html`.
+
+## 4. Include it in the post layout
+
+Add this Liquid include where the comment area should appear in the post layout:
+
+```liquid
+{% raw %}{% include disqus.html %}{% endraw %}
 ```
 
-Just copy and paste the JS code into dispus.html. But notice you must register the disqus account first.
+That was the basic setup I used to add a hosted comment section to each post. The setup screens and integration details may have changed since this note was written; consult the current Disqus documentation before using it.
 
-### Include in layout
-It's the final step to finish the process. You need to add the include content to the layout, so every post will have a comment function.
-You should add it like this in layout/post.index in header.
-
-```bash
-include disqus.html
-```
-
-Now you will have your own comment function built by DISQUS.
-
-Reference [StackOverFlow: How to add comment function with DISQUS on Github Page][3]
+References: [Disqus Jekyll instructions][1] · [Stack Overflow discussion][2]
 
 [1]: https://help.disqus.com/customer/portal/articles/472138-jekyll-installation-instructions
-[2]: https://leiyangblog.disqus.com/admin/universalcode/
-[3]: http://stackoverflow.com/questions/21446165/how-do-i-use-disqus-comments-in-github-pages-blog-markdown
+[2]: http://stackoverflow.com/questions/21446165/how-do-i-use-disqus-comments-in-github-page-blog-markdown

@@ -1,67 +1,52 @@
 ---
 layout: post
-title: Guice Module
-comments: true
+title: "Google Guice: Modules and Bindings"
 date: 2017-07-30
+comments: true
 tags: [Guice]
 ---
 
-### Introduction:
-In [previous post][1] I talked about what is dependency injection and
-why use Guice. Today I would like to share my experience of using Guice
-injector.
+In my [previous post][1], I introduced dependency injection and why I used Guice. This note looks at the module that tells Guice how to resolve dependencies.
 
+## Define a module
 
-### Module
-Before create injector, we should define module. Module specify where to
-find all the dependencies required.
+A Guice module extends `AbstractModule` and configures bindings in `configure()`:
 
 ```java
-public class TestModule extends AbstractModule {
+public class ApplicationModule extends AbstractModule {
+    private final Settings settings;
+
+    public ApplicationModule(Settings settings) {
+        this.settings = settings;
+    }
+
     @Override
     protected void configure() {
-        bind(SomeClassA.class).toInstance(Singleton.class);
-        bind(SomeClassB.class).toInstance(SomeInstanceA);
-        install(new SomeModule());
-        requireBinding(SomeClassC.class);
+        bind(Service.class).to(ServiceImpl.class);
+        bind(Settings.class).toInstance(settings);
+        install(new StorageModule());
+        install(new AuditModule());
+        requireBinding(AuditLogger.class);
     }
 }
 ```
 
-In Above I list four usage of configure. Each one has different meaning.
-In short, bind is type, instance is real object. It tells the program
-when meet the type, where to find the real object.
+The constructor receives the `settings` instance that the module provides. The binding methods serve different purposes:
 
-Override configure is required for each Module. It tells Guice how to
-get the dependencies.
+- `bind(Service.class).to(ServiceImpl.class)` maps a type to an implementation.
+- `bind(Settings.class).toInstance(settings)` supplies a particular object instance.
+- `install(new StorageModule())` includes bindings defined by another module.
+- `requireBinding(AuditLogger.class)` declares that another installed module must provide that binding.
 
-```java
-bind(SomeClassA.class).toInstance(Singleton.class);
-```
-
-This statement is most usual. It means make 'SomeClassA' to Singleton,
-SomeClassA is a dependency. Make it to singleton makes it easy to get
-the instance when other places use this.
-
+For a class binding, specify its scope separately when needed:
 
 ```java
-bind(SomeClassB.class).toInstance(SomeInstanceA);
+bind(ServiceImpl.class).in(Singleton.class);
 ```
 
-When the object is not complicate to create, and don't have other
-dependency. We can directly bind a specific instance to a type.
+`toInstance(SomeClass.class)` does not declare a singleton class binding; `toInstance` expects an object, while `.in(Singleton.class)` sets the scope for a type binding.
 
-```java
-requireBind();
-```
+See the [Guice documentation][2] for more examples.
 
-Require bind is always used when a module is already binded (in
-Singleton), and here it will be used again.
-
-```java
-install(Module);
-```
-
-install is always used for bind another module.
-
-[1]: http://www.leiyangblog.com/Guice-Dependency-Injection
+[1]: {% post_url 2017-06-15-Guice-Dependency-Injection %}
+[2]: https://github.com/google/guice/wiki

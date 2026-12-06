@@ -1,101 +1,75 @@
 ---
 layout: post
-title: TfIdf-Vectorize long text in Python with Sklearn
+title: "Text Similarity with TF-IDF in scikit-learn"
 date: 2016-10-28
 comments: true
 tags: [Python, Data Science, Machine Learning]
 ---
 
-### Introduction
-It is a common topic in Data Science and Machine Learning to transfer human
-language into machine language. A popular solution is using vectorizing 
-techiniques (Convert into 0-1 array). 
+Text vectorization turns documents into numeric features that machine-learning algorithms can process. Two common approaches are raw term counts and term frequency–inverse document frequency (TF-IDF). This note focuses on TF-IDF and a small document-similarity example.
 
-Recently I am learning Data Science and Machine Learning, here are my experience of TfidfVectorizer.
+## What TF-IDF represents
 
-In Python, there are two common ways to vectorize using [sklearn][1]. 
-Tfidf and Counting vectorizing. 
+Term frequency reflects how often a term appears in a document. Inverse document frequency reduces the weight of terms that appear in many documents. Together, they give more weight to terms that help distinguish one document from the rest of the collection.
 
-Count vectorizing is pretty simple, here we will emphasize on TfIdf.  
+The illustrations below show the formula used in the original note.
 
-### TfIdfVectorizer
-TfIdf is the abbreviation for term frequency * inverse document frequency.
+![Term frequency formula][6]
 
-Here is an official explaination for Tfidf
+![Inverse document frequency formula][7]
 
-The idea is that rare words are more informative than common words.  (This has connections to information theory).
+![TF-IDF formula][8]
 
-Hence, the definition of tf-idf is as follows.
-First:
+## Build a TF-IDF matrix
 
-![tfidf1][6]
-
-Next, if N is the total number of documents in the corpus D then:
-
-![tfidf2][7]
-
-where the denominator is the number of documents in which the term t appears.
-And finally:
-
-![tfidf3][8]
-
-### Example
+`TfidfVectorizer` learns a vocabulary from a collection of documents and returns a sparse document-term matrix. Each row is a document; each column is a term in the learned vocabulary.
 
 ```python
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-vectorizer = TfidfVectorizer(min_df = 1)
-D = vectorizer.fit_transform(str_list)
+documents = [
+    "I am studying data science",
+    "I am studying machine learning",
+]
+
+vectorizer = TfidfVectorizer(min_df=1)
+X = vectorizer.fit_transform(documents)
 ```
 
-min_df is the minimum occurrence time, we can also set a series of parameters like max occurrence, etc. You can refer [TfIdf Official Doc][2] for more reference.
+`min_df` sets the minimum document frequency for a term to be included. Use `X.toarray()` to inspect a dense version of the matrix for a small example; for larger collections, keeping the sparse representation is usually more memory-efficient.
 
-The above code is the simpliest code to vectorize a document.
-Where str_list is a series of string. For example
+## Compare documents
+
+With the default L2 normalization, the dot product between two TF-IDF rows is their cosine similarity. The resulting matrix compares each document with every other document:
 
 ```python
-str_list = ['I am study data science', 'I am study machine learning']
+similarities = X @ X.T
 ```
 
-In this case, Document is I am study data science and I am study machine learning.
+The matrix is square because it compares the collection with itself. Its diagonal contains each document's similarity to itself. For a separate query or collection, use scikit-learn's [`cosine_similarity`][4].
+
+To inspect the vocabulary and learned inverse-document-frequency values:
 
 ```python
-D.toarray()
+terms = vectorizer.get_feature_names_out()
+idf_values = vectorizer.idf_
 ```
 
-Transfer D to an array, it is a m * n array. m is the longest string's length. n is number of strings.
-For element D[i, j], i represents row, which is also the corresponding text, j represents column, which is also the corresponding term. It's rescale from 0 to 1, so it's pretty hard to tell what's the difference.
+These APIs and the implementation details can vary by scikit-learn version; see the current [`TfidfVectorizer` documentation][2].
 
-But if we use D times DT
+## References
 
-```python
-X = D*D.T
-```
+- [scikit-learn][1]
+- [TF-IDF feature extraction][2]
+- [TfidfVectorizer API][3]
+- [Cosine similarity API][4]
+- [Original project example][5]
 
-We get a 2 * 2 array, which is the cosine distance for each text. Here is the magic, now we have an array for the distance for each text. Try yourself, find the amazing~
-
-Furthermore, we can use 
-```python
-_idf
-```
- attribute to see the weight of each feature(item), use
-```python
-get_feature_name
-```
-
-to see each item and get the corresponding weight. Here the 
-[Official Document][3] gives detailed explaination for this.
-
-### Resources
-Here is [another very good explaination][4] in Stackoverflow
-
-You can also see the [whole example][5] in my github
-
-[1]: http://scikit-learn.org/stable/
-[2]: http://scikit-learn.org/stable/modules/feature_extraction.html
-[3]: http://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
-[4]: http://stackoverflow.com/questions/8897593/similarity-between-two-text-documents
+[1]: https://scikit-learn.org/
+[2]: https://scikit-learn.org/stable/modules/feature_extraction.html#tf-idf-term-weighting
+[3]: https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html
+[4]: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
 [5]: https://github.com/Ray-Young/RSS-Reader
-[6]: assets/vectorize/formula_one.png
-[7]: assets/vectorize/formula_two.png
-[8]: assets/vectorize/formula_three.png
+[6]: {{ '/assets/vectorize/formula_one.png' | relative_url }}
+[7]: {{ '/assets/vectorize/formula_two.png' | relative_url }}
+[8]: {{ '/assets/vectorize/formula_three.png' | relative_url }}

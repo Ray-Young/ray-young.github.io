@@ -1,47 +1,33 @@
 ---
 layout: post
-title: Set Git local/global config using CL/File
+title: "Git Configuration: Local and Global Settings"
 date: 2017-01-23
 comments: true
 tags: [Git]
 ---
 
-### Introduction
-There are two ways to set git config, commandline and directy write in
-git config file. The principle of two ways are similiar. Here introduce
-how to do them.
+Git configuration can be set with the `git config` command or by editing a configuration file directly. The same settings are available through both approaches.
 
-### Set Git configuration using command line
-Sometimes we use git config to set configuration, like
+## Set an alias from the command line
+
+For example, this command creates a `st` alias for `status` in the current repository:
 
 ```bash
-# map st as status
 git config alias.st status
 ```
 
-Sometimes we add --global option. It is obvious that first is local setting and the second is global setting.
+Add `--global` to store the setting in your user-level configuration instead. Repository-local settings apply only to that repository; global settings apply to your user account unless overridden locally.
 
-### Set Git configuration using file
+## Edit a configuration file
 
-We can also do it in git file. The local git config file is at
+The repository's local configuration is stored at `.git/config`. On many systems, the global configuration is stored at `~/.gitconfig`.
 
-```bash
-./.git/config
-```
+The equivalent aliases can be written as:
 
-The global git config file is at
-
-```bash
-~/.gitconfig
-```
-
-Take an example, add the following text will update the alias setting
-
-```bash
+```ini
 [alias]
     co = checkout
     ci = commit
     br = branch
     st = status
 ```
-

@@ -1,42 +1,43 @@
 ---
 layout: post
-title: "Back Tracking Algorithm"
+title: "Backtracking and Dynamic Programming: Climbing Stairs"
 date: 2016-09-08
 comments: true
 tags: [Algorithm]
 ---
 
-### Back tracking
-Mostly back tracking need to use recursive algorithm. Some times such problem 
-can be solved with dynamic programming algorithm.
+Backtracking explores possible choices recursively. Dynamic programming can solve a related counting problem by reusing results from smaller subproblems.
 
-### Question
-Climbing Stairs is a typical back tracking problem. 
+## Problem
 
-You are climbing a stair case. It takes n steps to reach to the top.
+You are climbing a staircase with `n` steps. On each move, you may climb either one step or three steps. How many distinct sequences of moves reach the top? How can you list those sequences?
 
-Each time you can either climb 1 or 3 steps. In how many distinct ways can you climb to the top? Give all solution sets.
+## Backtracking
 
-### Solution 1:  Back Tracking
+The recursive helper below records a move, explores the remaining distance, and then undoes the move before trying another branch. Restoring both the remaining distance and the current solution is essential: otherwise, one branch can affect the next.
+
 ```java
 	if (i == 0 && distance > 0) {
 		solution.add(1);
 		distance--;
-		// Trick. If you use distance - 1, it will make the back track fail, because one set is not removed.
+		// Restore the state after the recursive call so the next branch is independent.
 		helper(results, solution, distance, 1);
-		distance++; 
-	} 
+		distance++;
+	}
 	else if (i == 1 && distance >= 3) {
-		solution.add(3); 
-		distance = distance - 3; 
-		helper(results, solution, distance, 3); 
-		distance = distance + 3; 
-		solution.remove(solution.size() - 1); 
+		solution.add(3);
+		distance = distance - 3;
+		helper(results, solution, distance, 3);
+		distance = distance + 3;
+		solution.remove(solution.size() - 1);
 	}
 ```
 
-### Solution 2: DP
-Also, you can solve this problem by dynamic programming. If there is k1 ways to reach n-3, k2 ways to reach n-1, then it must be k1 + k2 ways to reach k.
+This is a fragment from a larger recursive solution rather than a complete, standalone implementation.
+
+## Dynamic programming
+
+Let `ways(n)` be the number of ways to reach step `n`. The final move must have been either one or three steps, so `ways(n) = ways(n - 1) + ways(n - 3)`, with appropriate base cases. The original implementation fragment below tracks two prior values, but the initialization and loop bounds depend on how those base cases are represented in the surrounding method.
 
 ```java
 	int three_step_before = 3;
@@ -49,4 +50,4 @@ Also, you can solve this problem by dynamic programming. If there is k1 ways to 
 	}
 ```
 
-This algorithm will calculate the number of all distinct sets.
+Backtracking can enumerate the actual move sequences. Dynamic programming is a better fit when only the count is needed, because it avoids recomputing the same subproblems.

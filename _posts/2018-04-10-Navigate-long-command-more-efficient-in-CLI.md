@@ -1,57 +1,33 @@
 ---
 layout: post
+title: "Editing Long Commands in the Terminal"
 date: 2018-04-10
-title: Manipulate long command more efficient in CLI
 comments: true
+tags: [CLI, Terminal]
 ---
 
-### Introduction
-Move cursor in a long command is painful. It's time to say bye bye to moving letter by letter. Let's see ways how to manipulate it more efficiently.
+Editing a long command one character at a time is slow. These keyboard shortcuts can move the cursor or remove part of the command in shells that use Readline-style, Emacs key bindings.
 
-### Keys
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+A` | Move to the beginning of the command line |
+| `Ctrl+E` | Move to the end of the command line |
+| `Alt+B` | Move back one word |
+| `Alt+F` | Move forward one word |
+| `Ctrl+K` | Delete from the cursor to the end of the line |
+| `Ctrl+U` | Delete from the cursor to the beginning of the line |
 
-`⌃A`
+The exact behavior can vary with your shell, key-binding mode, and terminal. On macOS, the `Option` key may send an `Alt`/Meta key combination when configured that way.
 
-Use Ctrl + A and go to the start of the command
+## Configure the Option key on macOS
 
-`^E`
+In iTerm2, open **Preferences → Profiles → Keys** and configure the Option key as a Meta key.
 
-Use Ctrl + E and go to the end of the command
+![iTerm2 key settings][1]
 
-`⌥B`
+In Terminal, open **Settings → Profiles → Keyboard** and configure the Option key for the selected profile.
 
-Use Alt + B and move word by word back
+![Terminal key settings][2]
 
-`⌥F`
-
-Use Alt + F and move word by word forward
-
-`^K`
-
-Use Ctrl + K and delete to the end of line
-
-`^U`
-
-Use Ctrl + U and delete to the beginning of line
-
-
-### Make option as meta (MAC OS only)
-
-In the preference of terminal or iTerm, set option as meta key to use it as Alt.
-
-#### iTerm2
-
-Go to preference->profile->key
-
-![iTerm][1]
-
-#### Terminal
-
-Go to preference->Profiles->Keyboard
-
-![Terminal][2]
-
-[1]: /assets/LongCommand/iTerm.png
-[2]: /assets/LongCommand/Terminal.png
-
-
+[1]: {{ '/assets/LongCommand/iTerm.png' | relative_url }}
+[2]: {{ '/assets/LongCommand/Terminal.png' | relative_url }}

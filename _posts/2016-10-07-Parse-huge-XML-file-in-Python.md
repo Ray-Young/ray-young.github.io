@@ -1,76 +1,36 @@
 ---
 layout: post
-title: "Parse huge XML file in Python"
+title: "Parsing Large XML Files with Python"
 date: 2016-10-07
 comments: true
 tags: [Python, Data Science]
 ---
 
-These days I am learning Data Science, since there are a lot of effective ways
-to parse huge file in Python, today I am going to introduce a way that I 
-recently learned. Here is the [official document][1] for iterparser, while it 
-doesn't give clear examples, I will make up it.
+While learning data science, I needed a way to process XML documents without first reading the entire file into memory. Python's `xml.etree.ElementTree.iterparse()` provides an incremental parser that yields events and elements as it reads the input.
 
-First of all, you need to import the cElementTree
+## Parse elements as they finish
 
-```python
-import xml.etree.cElementTree as etree
-```
-
-It's a extended package for ElementTree, the only difference seems it has the 
-advanced XML parser iterparse
-
-To use it, you need two magic lines
+The example below processes each `<record>` after its closing tag. At an `end` event, the element's contents are available to read.
 
 ```python
-for event, elem in etree.iterparse("filename", events = ("start", "end")):
-    if event == "end" and elem.tag == "element_name" and other conditions...:
+import xml.etree.ElementTree as ET
+
+for event, elem in ET.iterparse("filename.xml", events=("end",)):
+    if elem.tag == "record":
+        record_id = elem.get("id")
+        # Read the record's text or child elements here.
+        elem.clear()
 ```
 
-There are four events in iterparse, to simplify, we just need to events which
-are start and end. Start event is the beginning we parse a XML element, and end
-is the end of the element
+`iterparse()` can report `start` and `end` events, among others. A `start` event marks the opening of an element; an `end` event marks its close. For extracting a completed record, handling the `end` event is usually the useful point.
 
-Every element we get will be saved in the elem variable, use 
-```
-elem.get("entry_name")
-```
-to get the value in each entry. elem.tag is the name of the element. In 
-another word, 
-```
-elem.tag
-```
-is father, 
-```
-elem.get("") is child.
-```
+`elem.tag` is the element's tag name. `elem.get("id")` reads an attribute named `id`; child elements are accessed through the element's children, for example `elem.find("name")`.
 
-elem.tag is the name of the element. In short, if we want to build a XML file, use start event, if we want to parse a XML, use end event. Otherwise, if we want
-to build and parse the XML together, use two conditional statement like
+## Keep memory use manageable
 
-```python
-if event == "end"......
-......
-if event == "start"......
-......
-```
+Calling `elem.clear()` after processing a record discards its attributes, text, and children. This can reduce memory use when the document contains many similarly structured records. The exact memory behavior depends on the XML structure and what the program retains.
 
-Finally, use
+For a fuller example, see the [XML parser in my RSS Reader project][2]. The current Python documentation has more detail on [`iterparse()`][1].
 
-```python
-elem.clear()
-```
-
-to clear every element we parsed, thus we saved enough memory to parse the next
-element.
-
-In general, iterparse is the most efficient way to parse huge XML file. The 
-official says it can parse up to 40GB XML file. But make sure you have at 
-least 8GB memory for your computer because it need OS need at least 4GB to 
-place the tmp files.
-
-You can get a [real program][2] from my github
-
-
-[1]: http://effbot.org/zone/element-iterparse.htm
+[1]: https://docs.python.org/3/library/xml.etree.elementtree.html#xml.etree.ElementTree.iterparse
 [2]: https://github.com/Ray-Young/RSS-Reader/blob/master/src/python/ParseHugeXML.py

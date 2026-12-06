@@ -1,24 +1,23 @@
 ---
-layout:    post
-title:     "Git Notes"
-date:      2016-08-25
-comments:  true
+layout: post
+title: "Git Notes: Saving Credentials in Git Bash on Windows"
+date: 2016-08-25
+comments: true
 tags: [Git]
 ---
 
-## Purpose
-This post is a git note. I will record all the problems I have met and give solution as I can do. Furthermore, it will discuss some Git Pro knowledge as I have met in work and study.
+This is a collection of Git notes gathered while learning and working. The first note records how I used to save credentials when working in Git Bash on Windows.
 
+## Save credentials in Git Bash on Windows
 
-## Remember password and user name at bash in windows
-In windows, you can run the following command at your git repository to store the password and user name at bash.
+At the time, I used this command to configure Git's Windows Credential helper:
 
 ```bash
 git config --global credential.helper wincred
 ```
 
-This means that the next time you push, you'll enter your username and password as usual, but they'll be saved in windows credential. You won't have to enter them again, after that.
+After configuring the helper, Git could reuse credentials stored by Windows instead of prompting for them on every push. Credential helpers and authentication flows have changed over time, so treat this as a historical note and check the current Git documentation before applying it to a new setup.
 
-Reference: [Stackoverflow Remember password and user name at bash in windows][1]
+Reference: [Remember password and username in Git Bash on Windows][1]
 
 [1]: http://stackoverflow.com/questions/5727555/remember-password-git-bash-under-windows

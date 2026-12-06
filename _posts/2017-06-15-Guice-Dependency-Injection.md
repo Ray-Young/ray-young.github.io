@@ -1,93 +1,64 @@
 ---
 layout: post
-title: Guice Dependency Injection
-comments: true
+title: "Dependency Injection with Google Guice"
 date: 2017-06-15
+comments: true
 tags: [Design Pattern, Java]
 ---
 
-### Dependency Injection:
-The behavior of Dependency Injection is like leave the bag to others.
-Not initialize the object each time we use it. We initialize it once and
-inject the dependency (pass as reference) each time. Still confused?
-Let's split it into an example.
+Dependency injection (DI) means that an object receives the dependencies it needs from outside, instead of constructing them itself. This makes object creation easier to change and can make classes simpler to test.
 
-Say we have a TicketService class as follow
+## Constructor injection
+
+`TicketService` needs a `Ticket`. With constructor injection, that requirement is explicit:
 
 ```java
 public class TicketService {
-    private final Ticket ticket
+    private final Ticket ticket;
 
+    @Inject
     public TicketService(Ticket ticket) {
         this.ticket = ticket;
     }
-
-    ...
 }
 ```
 
-In the ticket class, it do a complex disk and network manipulation
+The `Ticket` class represents the dependency. In a real application, its constructor might take the configuration or collaborators it needs rather than performing hidden network or disk work during construction.
 
-```java
-public class Ticket {
-    public Ticket() {
-        /**
-         * Complex disk and network manipulation
-         */
-    }
-}
-```
+## Compare a factory
 
-Ticket is the dependency of TicketService. The way we passing the dependency
-(Ticket) to TicketService is called dependency injection.
-
-### Factory Pattern
-In a contrast example, we can use factory to initialize the dependecy in
-TicketService. Which is called Factory Pattern.
+A service could create its own dependency through a factory:
 
 ```java
 public class TicketService {
     private final Ticket ticket = TicketFactory.getInstance();
-
-    ...
 }
 ```
 
-### Why Guice?
-Now think about the scenario we are writing integration tests. TestA()
-and TestB() are different classes, and both of them need to use
- TicketService.  What we do now? Shall we initialize TicketService
-seperately in TestA and TestB? It's a waste of resource.
+This couples `TicketService` to the factory and makes it harder to substitute a different `Ticket` implementation in a test. Constructor injection moves that choice to the caller or dependency-injection container.
 
-Above the a simple example. We can also think about ticket has its
-dependency, so on and so on. Which makes Guice more convenient in
-implementing Dependency Injection Pattern.
+## Create objects with Guice
 
-In short, the advantages are:
-1. Save runtime resources (Dependency Injection)
-2. Write less annoying object initialize, make Dependency Injection
-   Easier  (Guice)
-
-### Dependency Binding
+Guice can provide the constructor dependency and build the service. A module can also define a scope or bind an interface to an implementation:
 
 ```java
-public class ServiceTicketModule extends AbstractModule {
+public class TicketModule extends AbstractModule {
     @Override
     protected void configure() {
-        bind(TicketService.class).to(Ticket.class);
+        bind(Ticket.class).in(Singleton.class);
     }
 }
 ```
 
+Then request an instance from an injector:
+
 ```java
-public class TestA() {
-    Injector injector = Guice.createInjector(new ServiceTicketModule());
-    ServiceTicket serviceTicket =
-injector.getInstance(TicketService.class);
-}
+Injector injector = Guice.createInjector(new TicketModule());
+TicketService ticketService = injector.getInstance(TicketService.class);
 ```
 
+The injector resolves `TicketService`'s constructor dependency. This is useful when an application has many dependencies or needs configurable implementations; DI does not automatically make object creation cheaper, but it can make wiring and testing more manageable.
 
-Refer the [official documents][1] for more information.
+See the [Guice documentation][1] for more information.
 
 [1]: https://github.com/google/guice/wiki

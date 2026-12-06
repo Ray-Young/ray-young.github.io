@@ -1,95 +1,69 @@
 ---
 layout: post
-title: Jerseys environment easy setup using Maven
+title: "Setting Up a Jersey 1.x Project with Maven"
 date: 2017-04-26
 comments: true
 tags: [WebService, Jersey]
 ---
 
-### Introduction:
+My first Jersey setup involved downloading JAR files and configuring the project by hand. In 2017, I found it easier to let Maven manage the dependencies. This note records the workflow I used with Eclipse Neon and Jersey 1.17.1.
 
-Previously I set up the jerseys environment step by step, it's very
-frustrating because we need download many packages, build paths, package
-version... Today I found a very easy way to set up the Jerseys-1
-development environment using Maven. Also, you can refer [this post][1]
-for setting up environment without Maven
+> The tools and dependency versions here are old. Use the current documentation for Eclipse, Maven, and your chosen JAX-RS implementation when creating a new project.
 
-### Download Eclipse plugin
+## Convert the Eclipse project to Maven
 
-My eclipse version is neon, although it comes with some maven plugins,
-but it's not enough for web application. Report bugs
+In Eclipse, right-click the project and choose **Configure → Convert to Maven Project**. Choose a project name and use `war` packaging for a web application. Eclipse creates a `pom.xml` file.
 
-```bash
-Failed to execute goal
-org.apache.maven.plugins:maven-compiler-plugin:2.3.2:compile
-(default-compile)
-```
+![Maven tooling in Eclipse][2]
 
-A straight way to solve it is downloading the all needed Maven packages
+![Convert the project to Maven][3]
 
-![maven][2]
+## Declare dependencies
 
-### Convert to Maven Project, and update pom.xml
-
-Right click the project -> configure -> convert to Maven Project.
-Add a name as you like in maven configure step. Choose war file as
-packaging.
-
-![configure][3]
-
-Then It will generate a pom.xml
+The original project used these dependencies:
 
 ```xml
-    <dependencies>
-        <dependency>
-            <groupId>asm</groupId>
-            <artifactId>asm</artifactId>
-            <version>3.1</version>
-        </dependency>
-        <dependency>
-            <groupId>com.sun.jersey</groupId>
-            <artifactId>jersey-bundle</artifactId>
-            <version>1.17.1</version>
-        </dependency>
-        <dependency>
-            <groupId>mysql</groupId>
-            <artifactId>mysql-connector-java</artifactId>
-            <version>5.1.41</version>
-        </dependency>
-        <dependency>
-            <groupId>com.google.code.gson</groupId>
-            <artifactId>gson</artifactId>
-            <version>2.3.1</version>
-        </dependency>
-    </dependencies>
+<dependencies>
+    <dependency>
+        <groupId>asm</groupId>
+        <artifactId>asm</artifactId>
+        <version>3.1</version>
+    </dependency>
+    <dependency>
+        <groupId>com.sun.jersey</groupId>
+        <artifactId>jersey-bundle</artifactId>
+        <version>1.17.1</version>
+    </dependency>
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>5.1.41</version>
+    </dependency>
+    <dependency>
+        <groupId>com.google.code.gson</groupId>
+        <artifactId>gson</artifactId>
+        <version>2.3.1</version>
+    </dependency>
+</dependencies>
 ```
 
-Mysql and Gson might not needed here. But a webservice project usually
-related to Database accessing, so I added here for late usage.
-Everything is done. Now you don't need to worry about downloading the
-packages, everything will be managed by Maven.
+MySQL Connector and Gson were included for planned database and JSON work; they were not required by every Jersey service. Maven downloads the declared libraries and makes them available to the project.
 
-Note that you still need to update the web.xml for configuration, If you
-don't know how, you can refer [this blog][4] for guide.
+The application still needs the appropriate servlet configuration in `web.xml`; see the [Jersey server setup notes][4].
 
-### Maven Install and Result
+## Build the WAR
 
-Right click the project -> Run As -> Maven Install
+In Eclipse, choose **Run As → Maven Install**. Maven creates the build output under `target/`.
 
-The first run may take a little bit more time, after execution, it will
-generate a target folder as below
+![Maven build output][5]
 
-![result][5]
+The resulting WAR can be deployed to a compatible servlet container. The [sample project][6] contains the original implementation.
 
-Everything is done. Put the war file into the server and enjoy!
+Related: [Setting up Jersey 1.x in Eclipse][1].
 
-You can also take a look of [my project][6] for reference.
-
-[1]: http://www.leiyangblog.com/Jersey-WebService-Eclipse-Environment-setup
-[2]: assets/Jerseys/maven_download.png
-[3]: assets/Jerseys/maven_config.png
-[4]: http://www.leiyangblog.com/JAX-RS-Jerseys-Server-WebService
-[5]: assets/Jerseys/Maven_result.png
+[1]: {% post_url 2017-04-21-Jersey-WebService-Eclipse-Environment-setup %}
+[2]: {{ '/assets/Jerseys/maven_download.png' | relative_url }}
+[3]: {{ '/assets/Jerseys/maven_config.png' | relative_url }}
+[4]: {% post_url 2017-04-23-JAX-RS-Jerseys-Server-WebService %}
+[5]: {{ '/assets/Jerseys/maven_result.png' | relative_url }}
 [6]: https://github.com/Ray-Young/DoMeAFavor-Android-Servlet
-
-

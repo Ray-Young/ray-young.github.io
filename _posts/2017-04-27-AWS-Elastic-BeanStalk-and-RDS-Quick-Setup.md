@@ -1,75 +1,41 @@
 ---
 layout: post
-title: AWS Elastic BeanStalk and RDS Quick Setup
+title: "Deploying a Java Web App with Elastic Beanstalk and RDS"
 date: 2017-04-27
 comments: true
 tags: [AWS]
 ---
 
-### Introduction:
+This note records how I deployed a small Java web service in 2017. I used AWS Elastic Beanstalk to run the web application and Amazon RDS for its MySQL database.
 
-Setup an AWS environment for testing and production environment can save
-a lot time compared with local environment setup. Also, a cloud
-environment helps developers cooperate more conveniently in web
-application development and deployment. This post shows how to setup
- Elastic BeanStalk and Rational Database system for serving a RESTful server.
+> AWS consoles and service workflows have changed since this post was written. Treat the screenshots and steps as historical context, and consult the current AWS documentation before deploying an application.
 
-### Elastic BeanStalk
+## Deploy with Elastic Beanstalk
 
-Elastic BeanStalk is an easy deployment service for web application.
-Just select which server you need (I used Tomcat), and upload the war
-file, then everything is done. You can visit and get the response
-through the url.
-Here I deployed my server code on the Elastic BeanStalk.
+Elastic Beanstalk handled much of the application environment setup for my Tomcat-based project. I uploaded the WAR package and used the environment URL to reach the service.
 
-![elsatic_beanslack][1]
+![Elastic Beanstalk environment][1]
 
-### RDS
+## Connect an RDS database
 
-Since we have the server now, we need a database to connect with the
-server, cloud database is our first choice because each developers can
-corporate with each other conveniently. Here we choose RDS, Rational
-Database System. It can directly connect with the elastic beanstalk.
-Just take the following steps.
+The project used Amazon RDS, AWS's relational database service, for MySQL. The database endpoint and credentials were configured for the application environment.
 
-![rds_elastic_bean_config][2]
+![RDS and Elastic Beanstalk configuration][2]
 
-You can also refer the [documentation][3] for this configuration.
-
-Now you can remote connect the mysql server
+To connect from a MySQL client, provide the database endpoint and username, then let the client prompt for the password:
 
 ```bash
-mysql -h [server_name // given in RDS] -u username -p password
+mysql --host="$RDS_ENDPOINT" --user="$DB_USER" --password
 ```
 
-Note username and password are defined when initialize the database
+Use the endpoint and login information configured for your database. Avoid placing a password directly in the command line, where it may be saved in shell history or visible to other processes.
 
-### EC2
+## Elastic Beanstalk, RDS, and EC2
 
-Maybe you will have the doubt. Why not use EC2 directly? In my
-understanding, EC2 is a complete virtual machine. Either Elastic
-BeanStalk or RDS are partial modules. To use EC2, you have to configure
-the entire environment (path, config files, etc).
+In this project, managed services reduced the amount of server setup I had to do myself. EC2 provides virtual machine instances; Elastic Beanstalk manages an application environment on AWS infrastructure; RDS manages relational database instances. The right choice depends on how much control and management responsibility a project needs.
 
-Using Elastic BeanStalk and RDS is convenient, all the configurations
-are completed, we just need to upload our warfile/remote connect the
-database. We don't need worry about the configuration, the system path,
-etc.
+The original AWS documentation I followed is [here][3].
 
-In conclusion, if you want to take control of everything or you need to
-build a complex server, use EC2 is the first choice. Otherwise, choose
-the seperate service and leave the annoyed environment setup to AWS!
-
-### Useful commands
-
-Connect to EC2
-
-```bash
-ssh -i [key_location] ec2-user@[ec2_dns]
-```
-
-Remember to chmod of the key before connect.
-
-[1]: assets/AWS/elastic_beanslack.png
-[2]: assets/AWS/rds_elastic_bean_config.png
-[3]: http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/java-rds.html
+[1]: {{ '/assets/AWS/elastic_beanslack.png' | relative_url }}
+[2]: {{ '/assets/AWS/rds_elastic_bean_config.png' | relative_url }}
+[3]: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/java-rds.html

@@ -1,80 +1,46 @@
 ---
 layout: post
-title: Mockito Junit Test
-comments: true
+title: "Using Mockito in JUnit Tests: Stubs, Mocks, and Spies"
 date: 2017-06-19
-tags: [Junit]
+comments: true
+tags: [JUnit, Mockito]
 ---
 
-### Intoduction:
-Mockito is very useful for Junit test. This post will discuss how to use
-mockito to write a Junit. Here I will discuss the difference between
-Stub, Mock and Spy. And use mockito to give three example.
+Mockito lets a test replace a dependency with a controlled test double. This note introduces three common terms: stubs, mocks, and spies.
 
-### Stub, Mock and Spy
-These three concept shares some points, and also has their own
-difference.
+## Stub: control the result
 
-Stub is like you making the return value, everything is
-mocked.
+A stub returns a value chosen by the test. This lets the test focus on how the system behaves for a particular dependency response.
 
 ```java
-/**
- * Stub
- */
-
-@Mock
-MockService mockService
-
-@Test
-public void test() {
-    when(mockService...).thenReturn(...)
-    Assert...
-}
-
+when(mockService.fetch()).thenReturn("sample");
 ```
 
+## Mock: verify an interaction
 
-Mock means your call is mocked, but system respond is real,
-which means you don't make the return value.
-
+A mock can also be used to check whether a dependency was called, and with which arguments. The mock's behavior is supplied by the test rather than being the real implementation.
 
 ```java
-/**
- * Mock
- */
+when(mockService.fetch()).thenReturn("sample");
 
-@Mock (answer = Answer.CALLS_REAL_METHODS)
-MockService mockService
+service.load();
 
-@Test
-public void test() {
-    mockService.API()
-    Assert...
-}
-
+verify(mockService).fetch();
 ```
 
-Spy is way beyond mock,
-both the call and system respond are real.
+Stubbing controls a response; verification checks an interaction. The same Mockito mock can be used for both.
+
+## Spy: wrap a real object
+
+A spy wraps a real instance. By default, calls use the real object's behavior, while selected methods can be stubbed or verified.
 
 ```java
-/**
- * Spy
- */
+List<String> values = new ArrayList<>();
+List<String> spyValues = spy(values);
 
-@Mock
-MockService mockService
+spyValues.add("one");
 
-@Before
-public void setup() {
-    mockService = new MockService();
-}
-
-@Test
-public void test() {
-    mockService.API()
-    assert...
-}
-
+verify(spyValues).add("one");
 ```
+
+These examples omit test setup and imports. Mockito's behavior and recommended JUnit integration depend on the library version in use.

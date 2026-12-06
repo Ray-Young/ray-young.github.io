@@ -1,16 +1,15 @@
 ---
 layout: post
-title: Keep Fighting
+title: "Keep Going"
 date: 2016-12-18
 comments: true
 tags: [Personal]
 ---
 
-It has been four months since I came to Boston. Yesterday just finished the finals for this semester.
+Four months had passed since I moved to Boston, and I had just finished the semester's final exams.
 
-Just made Tofu soup for lunch with sauce bought from H-Mart. I used to believe Kaju Tofu Soup (One of the best Korea Tofu Soup in Boston) is the best Korea Tofu Soup in Boston, but now I see, with good sauce we can also make it by myself, and is really really cheap!
+For lunch, I made tofu soup with sauce from H Mart. I used to think Kaju Tofu House made the best tofu soup in Boston. With a good sauce, though, I could make a version at home for much less.
 
-I Spent lots of money on eat in the four months. I used to recognize myself care little about food, but after months shity food cooked by myself, totally gave in. Then after 2 months eating outside, totally get poor.
+Food had become one of my bigger expenses. I never thought of myself as someone who cared much about eating, but after months of uninspiring meals at home, I started going out more often. My budget noticed.
 
-Every time I spent another bill on eating, I said to myself, "well, I will make the money back"... But it seems a mock now. Not successful in the last job hunting, spend so much time and efforts, but still no good result. Too much darkness, where is the light T_T.
-
+I kept telling myself I would earn the money back. That was harder to believe after a disappointing job search: I had put in a lot of time and effort without getting the result I wanted. The future felt uncertain, and I was trying to find a reason to keep going.
