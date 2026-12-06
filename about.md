@@ -6,6 +6,7 @@ permalink: /about/
 ---
 
 <div class="about-page">
+  <a class="about-home-link" href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> Back to home</a>
   <section class="about-hero">
     <div class="about-hero-copy">
       <p class="eyebrow">ABOUT ME</p>

@@ -63,6 +63,34 @@ h1, h2, h3 { color: var(--ink); }
 .work-note .eyebrow { margin-bottom: 8px; }
 .work-note p:last-child { margin-bottom: 0; }
 .work-note a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Refined personal portrait and About page */
+.personal-hero { grid-template-columns: 1.12fr .88fr; gap: 7%; }
+.personal-photo { width: min(100%, 370px); justify-self: center; }
+.personal-photo img { max-height: 370px; }
+.about-page { max-width: 1000px; margin: 0 auto; padding: 34px 0 96px; }
+.about-home-link { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 38px; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .03em; }
+.about-home-link span { color: var(--coral); font-size: 16px; transition: transform .2s ease; }
+.about-home-link:hover span { transform: translateX(-3px); }
+.about-hero { grid-template-columns: minmax(0, 1fr) 210px; gap: 9%; padding: 0 0 62px; }
+.about-hero-copy { max-width: 580px; }
+.about-hero .eyebrow { margin-bottom: 22px; }
+.about-hero h1 { font-size: clamp(58px, 7vw, 82px); line-height: .91; letter-spacing: -.04em; }
+.about-lede { max-width: 480px; margin-top: 24px; font-size: 13px; line-height: 1.9; }
+.about-portrait { position: relative; width: 100%; padding: 10px 0 0 10px; }
+.about-portrait::before { position: absolute; inset: 0 10px 10px 0; border: 1px solid #c7b79f; content: ""; }
+.about-portrait img { position: relative; width: 100%; height: 250px; border: 0; border-radius: 0; outline: 0; object-position: center; }
+.about-portrait figcaption { position: relative; margin-top: 12px; text-align: left; font-size: 8px; }
+.about-columns { grid-template-columns: minmax(0, 1fr) 235px; gap: 9%; padding-top: 48px; border-top: 1px solid var(--line); }
+.about-prose { font-size: 13px; line-height: 1.95; }
+.about-prose section { margin-bottom: 48px; }
+.about-prose section .eyebrow { margin-bottom: 10px; color: var(--coral); }
+.about-prose section h2 { max-width: 540px; margin-bottom: 17px; font-size: 34px; line-height: 1.04; letter-spacing: -.02em; }
+.about-prose section p { margin-bottom: 16px; }
+.about-aside { gap: 12px; }
+.aside-card { padding: 20px; border-color: #e2ded4; background: rgba(251,250,246,.72); }
+.aside-card .eyebrow { color: var(--coral); }
+.aside-card > p:not(.eyebrow) { font-size: 10px; line-height: 1.8; }
 .hero { padding: 20px 0 0; }
 .hero-topline { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .14em; }
 .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px rgba(218,117,90,.12); }
@@ -128,3 +156,31 @@ h1, h2, h3 { color: var(--ink); }
   .site-footer { flex-wrap: wrap; gap: 14px; padding: 18px 0; }.site-footer p { order: 3; flex-basis: 100%; }.footer-links { gap: 12px; margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+@media (max-width: 780px) {
+  .personal-photo { width: min(100%, 330px); }
+  .about-page { width: 100%; padding-top: 28px; }
+  .about-hero { grid-template-columns: minmax(0, 1fr) 180px; gap: 6%; }
+  .about-hero h1 { font-size: clamp(53px, 8vw, 68px); }
+  .about-portrait img { height: 220px; }
+  .about-columns { grid-template-columns: minmax(0, 1fr) 205px; gap: 6%; }
+}
+@media (max-width: 560px) {
+  .personal-photo { width: min(100%, 310px); justify-self: start; }
+  .personal-photo img { max-height: 330px; }
+  .about-page { padding-top: 20px; }
+  .about-home-link { margin-bottom: 26px; }
+  .about-hero { grid-template-columns: 1fr; gap: 22px; padding-bottom: 34px; }
+  .about-hero h1 { font-size: clamp(49px, 12vw, 64px); }
+  .about-lede { font-size: 11px; }
+  .about-portrait { width: min(68%, 190px); padding: 8px 0 0 8px; }
+  .about-portrait::before { inset: 0 8px 8px 0; }
+  .about-portrait img { width: 100%; height: 200px; }
+  .about-portrait figcaption { font-size: 8px; }
+  .about-columns { grid-template-columns: 1fr; gap: 18px; padding-top: 32px; }
+  .about-prose { font-size: 12px; }
+  .about-prose section h2 { font-size: 29px; }
+  .about-aside { grid-template-columns: repeat(2, 1fr); }
+  .aside-card { padding: 15px; }
+  .aside-card:last-child { grid-column: 1 / -1; }
+}
